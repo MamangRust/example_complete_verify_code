@@ -1,0 +1,42 @@
+[package]
+name = "example_complete_register"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8.4", features = ["multipart"] }
+axum-extra = { version = "0.10.1", features = ["cookie"] }
+async-trait = "0.1.83"
+bcrypt = "0.17.0"
+chrono = { version = "0.4.41", features = ["serde"] }
+dotenv = "0.15.0"
+jsonwebtoken = "9.3.1"
+mockall = "0.13.1"
+anyhow = "1.0.98"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+thiserror = "2.0.12"
+tokio = { version = "1.44.2", features = ["full"] }
+tower-http = "0.6.2"
+tracing = "0.1.41"
+validator = { version = "0.20", features = ["derive"] }
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+utoipa = { version = "5.3.1", features = ["axum_extras", "chrono"] }
+utoipa-axum = "0.2.0"
+utoipa-swagger-ui = { version = "9.0.1", features = ["axum"] }
+uuid = { version = "1.16.0", features = ["v4"] }
+sqlx = { version = "0.8.6", features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "chrono",
+    "uuid",
+    "json",
+] }
+env_logger = "0.11.5"
+askama = "0.14.0"
+lettre = { version = "0.11.17", features = [
+    "smtp-transport",
+    "tokio1-native-tls",
+] }
+rand = { version = "0.9.2", features = ["os_rng"] }
+rand_core = "0.9.3"

@@ -1,6 +1,6 @@
 use crate::{
     domain::{
-        request::{CreateResetPasswordRequest, LoginRequest, RegisterRequest},
+        request::{CreateResetPasswordRequest, LoginRequest, RegisterRequest, VerifyCodeQuery},
         response::{ApiResponse, TokenResponse, UserResponse},
     },
     errors::AppError,
@@ -8,11 +8,7 @@ use crate::{
     state::AppState,
 };
 use axum::{
-    Extension, Json,
-    extract::{Path, State},
-    middleware,
-    response::IntoResponse,
-    routing::{get, post},
+    extract::{Query, State}, middleware, response::IntoResponse, routing::{get, post}, Extension, Json
 };
 use std::sync::Arc;
 use utoipa_axum::router::OpenApiRouter;
@@ -116,8 +112,11 @@ pub async fn reset_password_handler(
 }
 
 #[utoipa::path(
-    post,
-    path = "/api/auth/verify-code/{code}",
+    get, 
+    path = "/api/auth/verify-code",
+    params(
+        ("verify_code" = String, Query, description = "Verification code to verify")
+    ),
     responses(
         (status = 200, description = "Code verified", body = ApiResponse<bool>),
         (status = 400, description = "Invalid code")
@@ -126,13 +125,13 @@ pub async fn reset_password_handler(
 )]
 pub async fn verify_code_handler(
     State(data): State<Arc<AppState>>,
-    Path(code): Path<String>,
+    Query(query): Query<VerifyCodeQuery>,
 ) -> Result<impl IntoResponse, AppError> {
     let response = data
         .di_container
         .auth_service
         .passreset
-        .verify_code(&code)
+        .verify_code(&query.verify_code)
         .await?;
     Ok(Json(response))
 }
@@ -188,6 +187,7 @@ pub fn auth_routes(app_state: Arc<AppState>) -> OpenApiRouter {
     let public_routes = OpenApiRouter::new()
         .route("/api/auth/register", post(register_user_handler))
         .route("/api/auth/login", post(login_user_handler))
+        .route("/api/auth/verify-code", get(verify_code_handler))
         .route("/api/healthchecker", get(health_checker_handler));
 
     let private_routes = OpenApiRouter::new()
@@ -195,7 +195,6 @@ pub fn auth_routes(app_state: Arc<AppState>) -> OpenApiRouter {
         .route("/api/auth/forgot-password", post(forgot_password_handler))
         .route("/api/auth/reset-password", post(reset_password_handler))
         .route("/api/auth/refresh", post(refresh_token_handler))
-        .route("/api/auth/verify-code/{code}", post(verify_code_handler))
         .route_layer(middleware::from_fn_with_state(app_state.clone(), jwt::auth));
 
     public_routes.merge(private_routes).with_state(app_state)

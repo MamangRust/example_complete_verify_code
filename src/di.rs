@@ -42,7 +42,7 @@ impl DependenciesInject {
                 &config.smtp_username,
                 &config.smtp_password,
                 &config.smtp_host,
-                config.port,
+                config.smtp_port,
             )
             .await,
         ) as DynEmailService;

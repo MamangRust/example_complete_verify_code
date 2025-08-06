@@ -5,6 +5,7 @@ mod reset_token;
 mod role;
 mod user;
 mod user_role;
+mod verify_code;
 
 pub use self::auth::{LoginRequest, RegisterData, RegisterRequest};
 pub use self::email::EmailRequest;
@@ -15,3 +16,4 @@ pub use self::reset_token::{
 pub use self::role::{CreateRoleRequest, FindAllRole, UpdateRoleRequest};
 pub use self::user::{CreateUserRequest, FindAllUsers, UpdateUserRequest};
 pub use self::user_role::{CreateUserRoleRequest, RemoveUserRoleRequest};
+pub use self::verify_code::VerifyCodeQuery;

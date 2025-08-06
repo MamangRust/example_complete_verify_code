@@ -5,7 +5,7 @@ use crate::utils::render_email;
 use async_trait::async_trait;
 use lettre::{
     AsyncSmtpTransport, AsyncTransport, Tokio1Executor,
-    message::{Mailbox, Message, SinglePart},
+    message::{Mailbox, Message},
     transport::smtp::authentication::Credentials,
 };
 use tracing::{error, info};
